@@ -1474,9 +1474,10 @@ class FittingCalib(CalcamGUIWindow):
 
 
                 if params.kc_uncertainty is not None:
-                    pupilpos_uncertainty = params.get_pupilpos_uncertainty()**0.5
+                    pupilpos_uncertainty = np.sqrt(np.diag(params.pupilpos_covariance))
                     los_centre_uncertainty = params.get_los_direction_uncertainty(xpx,ypx)[0]**0.5
-                    widgets[2].setText( '<br>'.join( [ '( {: .3f} , {: .3f} , {: .3f} )±( {: .3f} , {: .3f} , {: .3f} ) m'.format(pupilpos[0],pupilpos[1],pupilpos[2],pupilpos_uncertainty[0,0],pupilpos_uncertainty[1,1],pupilpos_uncertainty[2,2]).replace(' ','&nbsp;') ,
+
+                    widgets[2].setText( '<br>'.join( [ '( {: .3f} , {: .3f} , {: .3f} )±( {: .3f} , {: .3f} , {: .3f} ) m'.format(pupilpos[0],pupilpos[1],pupilpos[2],pupilpos_uncertainty[0],pupilpos_uncertainty[1],pupilpos_uncertainty[2]).replace(' ','&nbsp;') ,
                                                     '( {: .3f} , {: .3f} , {: .3f} )±( {: .3f} , {: .3f} , {: .3f} )'.format(los_centre[0],los_centre[1],los_centre[2],los_centre_uncertainty[0,0],los_centre_uncertainty[1,1],los_centre_uncertainty[2,2]).replace(' ','&nbsp;') ,
                                                     '{:.1f}\xb0 x {:.1f}\xb0 '.format(fov[0],fov[1]).replace(' ','&nbsp;') ,
                                                     "{0:.1f}(±{1: 5.4f}) {4:s} x {2:.1f}(±{3: 5.4f}) {4:s}".format(fx,fx_uncertainty,fy,fy_uncertainty,fl_units).replace(' ','&nbsp;') ,
