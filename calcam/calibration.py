@@ -215,6 +215,24 @@ class ViewModel():
             return np.einsum("...ij,jk,...km->...im", jacobian_los_vec, covariance_matrix, jacobian_los_vec.mT)
 
 
+
+    def get_viewdir_uncertainty(self):
+        """
+        Get the uncertainty on the camera ui
+        """
+
+        jac = cv2.Rodrigues(self.rvec)[1].T
+
+        cov_mat = np.diag(self.rvec_uncertainty[:,0]**2)
+
+        rmat_errs = np.diag(jac @ cov_mat @ jac.T).reshape(3,3)
+
+        zax_errs = np.sqrt(rmat_errs[:,2])
+
+        return zax_errs
+
+        
+
     # Get a dictionary of the model coeffs
     def get_dict(self):
 
